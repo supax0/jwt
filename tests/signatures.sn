@@ -1,0 +1,180 @@
+// Signatures and keys against known values. The keys are those of RFC 7515, RFC 7520 and RFC 8037 and protect nothing.
+import jwt;
+import std.panicking;
+import std.string.from_bytes;
+import std.str;
+import std.slice.join;
+import std.str.transform;
+
+let rsa_private_jwk: string = "{\"kty\":\"RSA\",\"n\":\"n4EPtAOCc9AlkeQHPzHStgAbgs7bTZLwUBZdR8_KuKPEHLd4rHVTeT-O-XV2jRojdNhxJWTDvNd7nqQ0VEiZQHz_AJmSCpMaJMRBSFKrKb2wqVwGU_NsYOYL-QtiWN2lbzcEe6XC0dApr5ydQLrHqkHHig3RBordaZ6Aj-oBHqFEHYpPe7Tpe-OfVfHd1E6cS6M1FZcD1NNLYD5lFHpPI9bTwJlsde3uhGqC0ZCuEHg8lhzwOHrtIQbS0FVbb9k3-tVTU4fg_3L_vniUFAKwuCLqKnS2BYwdq_mzSnbLY7h_qixoR7jig3__kRhuaxwUkRz5iaiQkqgc5gHdrNP5zw\",\"e\":\"AQAB\",\"d\":\"bWUC9B-EFRIo8kpGfh0ZuyGPvMNKvYWNtB_ikiH9k20eT-O1q_I78eiZkpXxXQ0UTEs2LsNRS-8uJbvQ-A1irkwMSMkK1J3XTGgdrhCku9gRldY7sNA_AKZGh-Q661_42rINLRCe8W-nZ34ui_qOfkLnK9QWDDqpaIsA-bMwWWSDFu2MUBYwkHTMEzLYGqOe04noqeq1hExBTHBOBdkMXiuFhUq1BU6l-DqEiWxqg82sXt2h-LMnT3046AOYJoRioz75tSUQfGCshWTBnP5uDjd18kKhyv07lhfSJdrPdM5Plyl21hsFf4L_mHCuoFau7gdsPfHPxxjVOcOpBrQzwQ\",\"p\":\"3Slxg_DwTXJcb6095RoXygQCAZ5RnAvZlno1yhHtnUex_fp7AZ_9nRaO7HX_-SFfGQeutao2TDjDAWU4Vupk8rw9JR0AzZ0N2fvuIAmr_WCsmGpeNqQnev1T7IyEsnh8UMt-n5CafhkikzhEsrmndH6LxOrvRJlsPp6Zv8bUq0k\",\"q\":\"uKE2dh-cTf6ERF4k4e_jy78GfPYUIaUyoSSJuBzp3Cubk3OCqs6grT8bR_cu0Dm1MZwWmtdqDyI95HrUeq3MP15vMMON8lHTeZu2lmKvwqW7anV5UzhM1iZ7z4yMkuUwFWoBvyY898EXvRD-hdqRxHlSqAZ192zB3pVFJ0s7pFc\",\"dp\":\"B8PVvXkvJrj2L-GYQ7v3y9r6Kw5g9SahXBwsWUzp19TVlgI-YV85q1NIb1rxQtD-IsXXR3-TanevuRPRt5OBOdiMGQp8pbt26gljYfKU_E9xn-RULHz0-ed9E9gXLKD4VGngpz-PfQ_q29pk5xWHoJp009Qf1HvChixRX59ehik\",\"dq\":\"CLDmDGduhylc9o7r84rEUVn7pzQ6PF83Y-iBZx5NT-TpnOZKF1pErAMVeKzFEl41DlHHqqBLSM0W1sOFbwTxYWZDm6sI6og5iTbwQGIC3gnJKbi_7k_vJgGHwHxgPaX2PnvP-zyEkDERuf-ry4c_Z11Cq9AqC2yeL6kdKT1cYF8\",\"qi\":\"3PiqvXQN0zwMeE-sBvZgi289XP9XCQF3VWqPzMKnIgQp7_Tugo6-NZBKCQsMf3HaEGBjTVJs_jcK8-TRXvaKe-7ZMaQj8VfBdYkssbu0NKDDhjJ-GtiseaDVWt7dcH0cfwxgFUHpQh7FoCrjFJ6h6ZEpMF6xmujs4qMpPz8aaI4\"}";
+let rsa_public_jwk: string = "{\"kty\":\"RSA\",\"n\":\"n4EPtAOCc9AlkeQHPzHStgAbgs7bTZLwUBZdR8_KuKPEHLd4rHVTeT-O-XV2jRojdNhxJWTDvNd7nqQ0VEiZQHz_AJmSCpMaJMRBSFKrKb2wqVwGU_NsYOYL-QtiWN2lbzcEe6XC0dApr5ydQLrHqkHHig3RBordaZ6Aj-oBHqFEHYpPe7Tpe-OfVfHd1E6cS6M1FZcD1NNLYD5lFHpPI9bTwJlsde3uhGqC0ZCuEHg8lhzwOHrtIQbS0FVbb9k3-tVTU4fg_3L_vniUFAKwuCLqKnS2BYwdq_mzSnbLY7h_qixoR7jig3__kRhuaxwUkRz5iaiQkqgc5gHdrNP5zw\",\"e\":\"AQAB\"}";
+let rsa_public_pem: string = "-----BEGIN PUBLIC KEY-----\nMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAn4EPtAOCc9AlkeQHPzHS\ntgAbgs7bTZLwUBZdR8/KuKPEHLd4rHVTeT+O+XV2jRojdNhxJWTDvNd7nqQ0VEiZ\nQHz/AJmSCpMaJMRBSFKrKb2wqVwGU/NsYOYL+QtiWN2lbzcEe6XC0dApr5ydQLrH\nqkHHig3RBordaZ6Aj+oBHqFEHYpPe7Tpe+OfVfHd1E6cS6M1FZcD1NNLYD5lFHpP\nI9bTwJlsde3uhGqC0ZCuEHg8lhzwOHrtIQbS0FVbb9k3+tVTU4fg/3L/vniUFAKw\nuCLqKnS2BYwdq/mzSnbLY7h/qixoR7jig3//kRhuaxwUkRz5iaiQkqgc5gHdrNP5\nzwIDAQAB\n-----END PUBLIC KEY-----\n";
+let curve_private_jwk: string = "{\"kty\":\"EC\",\"crv\":\"P-256\",\"x\":\"f83OJ3D2xF1Bg8vub9tLe1gHMzV76e8Tus9uPHvRVEU\",\"y\":\"x_FEzRu9m36HLN_tue659LNpXW6pCyStikYjKIWI5a0\",\"d\":\"jpsQnnGQmL-YBIffH1136cspYG6-0iY7X1fCE9-E9LI\"}";
+let curve_private_pem: string = "-----BEGIN PRIVATE KEY-----\nMEECAQAwEwYHKoZIzj0CAQYIKoZIzj0DAQcEJzAlAgEBBCCOmxCecZCYv5gEh98f\nXXfpyylgbr7SJjtfV8IT34T0sg==\n-----END PRIVATE KEY-----\n";
+let ed25519_private_jwk: string = "{\"kty\":\"OKP\",\"crv\":\"Ed25519\",\"x\":\"11qYAYKxCrfVS_7TyWQHOg7hcvPapiMlrwIaaPcHURo\",\"d\":\"nWGxne_9WmC6hEr0kuwsxERJxWl7MmkZcDusAxyuf2A\"}";
+let ed25519_private_pem: string = "-----BEGIN PRIVATE KEY-----\nMC4CAQAwBQYDK2VwBCIEIJ1hsZ3v/VpguoRK9JLsLMREScVpezJpGXA7rAMcrn9g\n-----END PRIVATE KEY-----\n";
+let ed25519_public_pem: string = "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEA11qYAYKxCrfVS/7TyWQHOg7hcvPapiMlrwIaaPcHURo=\n-----END PUBLIC KEY-----\n";
+let secret_jwk: string = "{\"kty\":\"oct\",\"kid\":\"018c0ae5-4d9b-471b-bfd6-eef314bc7037\",\"use\":\"sig\",\"alg\":\"HS256\",\"k\":\"hJtXIZ2uSN5kbQfbtTNWbpdmhkV8FJG-Onbc6mxCcYg\"}";
+
+// Computed with a program of its own from the key of RFC 7520.
+let rs256_token: string = "eyJhbGciOiJSUzI1NiJ9.eyJzdWIiOiJ4In0.gEIg14gGYdFE1mdaDIe2MqLpOvgBASjb96grr0t6TKNfhHfr4GU8seb9fBjlCLDYiOP9JIXuKkd2hmSYqR0gsoOG_TQ18OghKQcWCPDQI2FrYz_ftlIIDZC1i6utFv11TD8KHIUw4wz7uAyYNP0BzCNEDhwLq756qt7eKqSUFYkojJqz4Yz7XB5xg_nPqOcRuoI3jZxlRIrHxIRYLiiuad4dlF1kfE2h2-uwQvdJc_zx9ot1b80LWppP_fqlxiMNA-1MgLeGIb12_Ak9jVFOymPGMNQaaQeKOLEILKLgy_LNJ7MM8M38UdW9TDJuGSyhearxxa1VOyo6lMEmul4VJw";
+let ps384_token: string = "eyJhbGciOiJQUzM4NCJ9.eyJzdWIiOiJ4In0.EFWFnM3viej7N2oB2sT0wzpcrYPM3_aAJoK0-6FvWBbZb-hxrT-QTxvwQOt4Ij0-s5TF2iIEBrXj0QuysmN_MbEvoqLTjQkHqnbMQBt3QfEGeXxliHTCqK26qwMgsidsw3udj3JqrmOWP58XZ0WJ0aLGubBbqCda0JXd_UxbBcFHkZUWgz8vYHrX3_bB8wUXR5oB-165a6hsymvPEIezI8GLG2xN4m7nvzENS5iffwN5l3o6UdKBhIbdt4IpPT4OqJdZ_otLpP8aJMHaKsBPLDZfZa7yGUJGzDd5kE5kfBwJZbSrnj24Jk4cIHM-p6sCBCihQOyHcbx-PzffsVQ6zw";
+// Signed by HMAC with the public modulus as the secret.
+let confused_token: string = "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ4In0.RsuSPLaLZJz8C0bMc_x_z0W6D8DgBeFQMFd6_tY_7Nc";
+// RFC 7515 A.3 and RFC 8037 A.4.
+let es256_token: string = "eyJhbGciOiJFUzI1NiJ9.eyJpc3MiOiJqb2UiLA0KICJleHAiOjEzMDA4MTkzODAsDQogImh0dHA6Ly9leGFtcGxlLmNvbS9pc19yb290Ijp0cnVlfQ.DtEhU3ljbEg8L38VWAfUAqOyKAM6-Xx-F4GawxaepmXFCgfTjDxw5djxLa8ISlSApmWQxfKTUJqPP3-Kg6NU1Q";
+let eddsa_token: string = "eyJhbGciOiJFZERTQSJ9.RXhhbXBsZSBvZiBFZDI1NTE5IHNpZ25pbmc.hgyY0il_MGCjP0JzlnLWG1PPOt7-09PGcvMg3AIbQR6dWbhijcNR4ki4iylGjg5BhVsPt9g7sVvpAr_MuM0KAg";
+
+def bytes_of(text: &str): vector u8 { return bytes_from_text(copy_text(text)); }
+
+def key_of(text: &str): jwt_key {
+    match read_jwk(text) with
+    | ok(key) -> { return key; }
+    | err(_) -> { assert(false); return new_secret_key(&[]); };
+}
+
+def pem_key(text: &str): jwt_key {
+    match key_from_pem(&bytes_of(text)) with
+    | ok(key) -> { return key; }
+    | err(_) -> { assert(false); return new_secret_key(&[]); };
+}
+
+def public_of(key: &jwt_key): jwt_key {
+    match key.public_key() with
+    | some(found) -> { return found; }
+    | none -> { assert(false); return new_secret_key(&[]); };
+}
+
+def signed(payload: &str, algorithm: signature_algorithm, key: &jwt_key): string {
+    match sign_jws(&bytes_of(payload), &new_jws_header(algorithm), key) with
+    | ok(token) -> { return token; }
+    | err(_) -> { assert(false); return ""; };
+}
+
+def is_verified(token: &str, algorithm: signature_algorithm, key: jwt_key): bool {
+    return verify_error(token, algorithm, key) == "";
+}
+
+def verify_error(token: &str, algorithm: signature_algorithm, key: jwt_key): string {
+    return match verify_jws(token, &[key], &[algorithm]) with | ok(_) -> "" | err(error) -> error.message();
+}
+
+@@test
+def rsa_signatures_match(): unit {
+    let private_key: jwt_key = key_of(&rsa_private_jwk);
+    assert(signed(&"{\"sub\":\"x\"}", signature_algorithm.rs256(), &private_key) == rs256_token);
+    assert(is_verified(&rs256_token, signature_algorithm.rs256(), key_of(&rsa_public_jwk)));
+    assert(is_verified(&ps384_token, signature_algorithm.ps384(), pem_key(&rsa_public_pem)));
+    let salted: string = signed(&"x", signature_algorithm.ps256(), &private_key);
+    assert(is_verified(&salted, signature_algorithm.ps256(), private_key));
+}
+
+@@test
+def curve_signatures_match(): unit {
+    let private_key: jwt_key = key_of(&curve_private_jwk);
+    assert(is_verified(&es256_token, signature_algorithm.es256(), public_of(&private_key)));
+    let token: string = signed(&"x", signature_algorithm.es256(), &pem_key(&curve_private_pem));
+    assert(is_verified(&token, signature_algorithm.es256(), private_key));
+    assert(signed(&"Example of Ed25519 signing", signature_algorithm.eddsa(), &key_of(&ed25519_private_jwk)) == eddsa_token);
+    assert(signed(&"Example of Ed25519 signing", signature_algorithm.eddsa(), &pem_key(&ed25519_private_pem)) == eddsa_token);
+    assert(is_verified(&eddsa_token, signature_algorithm.eddsa(), pem_key(&ed25519_public_pem)));
+}
+
+// RFC 7520 4.4. The payload is the one of the standard.
+@@test
+def secret_signatures_match(): unit {
+    let key: jwt_key = key_of(&secret_jwk);
+    let header: mutable jws_header = new_jws_header(signature_algorithm.hs256());
+    header.set_key_id(key.id());
+    let payload: string = "It’s a dangerous business, Frodo, going out your door. You step onto the road, and if you don't keep your feet, there’s no knowing where you might be swept off to.";
+    match sign_jws(&bytes_of(&payload), &header, &key) with
+    | ok(token) -> {
+        assert(ends_with(&token, &".s0h6KThzkfBBBkLspW1h84VsJZFTsPPqMDA7g1Md7p0"));
+        assert(is_verified(&token, signature_algorithm.hs256(), key));
+    }
+    | err(_) -> { assert(false); };
+}
+
+// A public key is no secret: a token signed with it as one is refused, whatever the caller accepts.
+@@test
+def a_public_key_is_never_a_secret(): unit {
+    assert(verify_error(&confused_token, signature_algorithm.rs256(), key_of(&rsa_public_jwk)) == "the algorithm of the token is not accepted");
+    assert(verify_error(&confused_token, signature_algorithm.hs256(), key_of(&rsa_public_jwk)) == "no key fits the token");
+    assert(verify_error(&es256_token, signature_algorithm.es256(), key_of(&ed25519_private_jwk)) == "no key fits the token");
+}
+
+@@test
+def damaged_tokens_are_refused(): unit {
+    let end: string = ".e30.AAAA";
+    let refused: vector(string, string) = [
+        ("eyJhbGciOiJub25lIn0.e30.", "unsupported algorithm: none"),
+        (concat(&"eyJhbGciOiJoczI1NiJ9", &end), "unsupported algorithm: hs256"),
+        (concat(&"eyJjcml0IjpbIngiXSwiYWxnIjoiSFMyNTYifQ", &end), "the header of the token is invalid"),
+        (concat(&"eyJhbGciOiJIUzI1NiIsImI2NCI6ZmFsc2V9", &end), "the header of the token is invalid"),
+        (concat(&"WyJ4Il0", &end), "the header of the token is invalid"),
+        (concat(&"eyJhbGciOjF9", &end), "the header of the token is invalid"),
+        ("e30.e30", "the token is malformed"),
+        ("a.b.c.d", "the token is malformed"),
+        ("eyJhbGciOiJIUzI1NiJ9.e30.AAA=", "the token is malformed"),
+        ("eyJhbGciOiJIUzI1NiJ9.e30.", "the signature is invalid"),
+        ("eyJhbGciOiJIUzI1NiJ9.e30.AAAA", "the signature is invalid"),
+        (repeat_text(&"a", 1000001), "the token is too long"),
+        (concat(&repeat_text(&"a", 8193), &end), "the token is too long")
+    ];
+    for (token, message) in refused {
+        assert(verify_error(&token, signature_algorithm.hs256(), key_of(&secret_jwk)) == message);
+    }
+    // A changed signature of each kind.
+    assert(!is_verified(&replace(&rs256_token, &".gEIg", &".gEIh"), signature_algorithm.rs256(), key_of(&rsa_public_jwk)));
+    assert(!is_verified(&replace(&es256_token, &".DtEh", &".DtEi"), signature_algorithm.es256(), key_of(&curve_private_jwk)));
+    assert(!is_verified(&replace(&eddsa_token, &".hgyY", &".hgyZ"), signature_algorithm.eddsa(), pem_key(&ed25519_public_pem)));
+    // The two numbers of a zero signature.
+    let zeros: string = concat(&"eyJhbGciOiJFUzI1NiJ9.e30.", &repeat_text(&"A", 86));
+    assert(!is_verified(&zeros, signature_algorithm.es256(), key_of(&curve_private_jwk)));
+}
+
+@@test
+def weak_keys_are_refused(): unit {
+    let short: jwt_key = new_secret_key(&bytes_of(&"secret"));
+    match sign_jws(&[], &new_jws_header(signature_algorithm.hs256()), &short) with
+    | ok(_) -> { assert(false); }
+    | err(error) -> { assert(error.message() == "the key is too short"); };
+    assert(verify_error(&confused_token, signature_algorithm.hs256(), short) == "the key is too short");
+    // A modulus of 1024 bits.
+    let modulus: string = concat(&"gA", &repeat_text(&"A", 169));
+    let small: string = concat3(&"{\"kty\":\"RSA\",\"e\":\"AQAB\",\"n\":\"", &modulus, &"\"}");
+    assert(verify_error(&rs256_token, signature_algorithm.rs256(), key_of(&small)) == "the key is too short");
+}
+
+@@test
+def a_public_key_does_not_sign(): unit {
+    match sign_jws(&[], &new_jws_header(signature_algorithm.rs256()), &key_of(&rsa_public_jwk)) with
+    | ok(_) -> { assert(false); }
+    | err(error) -> { assert(error.message() == "no key fits the token"); };
+}
+
+@@test
+def public_keys_are_written_without_their_secret(): unit {
+    let key: mutable jwt_key = key_of(&curve_private_jwk);
+    key.set_id(&"1");
+    match write_public_jwk(&key) with
+    | ok(text) -> {
+        assert(text == "{\"kty\":\"EC\",\"crv\":\"P-256\",\"x\":\"f83OJ3D2xF1Bg8vub9tLe1gHMzV76e8Tus9uPHvRVEU\",\"y\":\"x_FEzRu9m36HLN_tue659LNpXW6pCyStikYjKIWI5a0\",\"kid\":\"1\",\"use\":\"sig\"}");
+    }
+    | err(_) -> { assert(false); };
+    match write_public_jwk(&key_of(&secret_jwk)) with | ok(_) -> { assert(false); } | err(_) -> { };
+}
+
+@@test
+def sets_pass_over_other_keys(): unit {
+    let set: string = join(&[
+        "{\"keys\":[{\"kty\":\"new\"},", copy_text(&secret_jwk), ",{\"kty\":\"oct\",\"use\":\"enc\",\"k\":\"AAAA\"},", copy_text(&curve_private_jwk), "]}"
+    ], &"");
+    match read_jwk_set(&set) with
+    | ok(keys) -> { assert(length(keys) == 2 && *keys[0].id() == "018c0ae5-4d9b-471b-bfd6-eef314bc7037"); }
+    | err(_) -> { assert(false); };
+    // Coordinates that do not belong to the private number, and one that is too short.
+    for damaged in [replace(&curve_private_jwk, &"f83O", &"f83P"), replace(&curve_private_jwk, &"f83OJ3D2", &"f83O")] {
+        match read_jwk(&damaged) with | ok(_) -> { assert(false); } | err(error) -> { assert(error.message() == "the key is invalid"); };
+    }
+}

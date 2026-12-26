@@ -1,0 +1,152 @@
+// Tokens with claims, and what a validation refuses.
+import jwt;
+import std.panicking;
+import std.string.from_bytes;
+
+let moment: int = 1700000000;
+
+def the_key(): jwt_key { return new_secret_key(&bytes_from_text("0123456789abcdef0123456789abcdef")); }
+
+def usual_claims(): claims {
+    let made: mutable claims = new_claims();
+    made.set_issuer(&"https://issuer.example");
+    made.set_subject(&"42");
+    made.set_audience(["app", "other"]);
+    made.set_expires_at(moment + 100);
+    made.set_not_before(moment);
+    return made;
+}
+
+def usual_validation(): validation {
+    let made: mutable validation = new_validation(signature_algorithm.hs256());
+    made.set_time(moment);
+    made.allow_audience(&"app");
+    return made;
+}
+
+def token_of(source: &claims, token_type: &str = "JWT"): string {
+    match encode_jwt(source, signature_algorithm.hs256(), &the_key(), token_type) with
+    | ok(token) -> { return token; }
+    | err(_) -> { assert(false); return ""; };
+}
+
+def decode_error(token: &str, rules: &validation): string {
+    return match decode_jwt(token, &[the_key()], rules) with | ok(_) -> "" | err(error) -> error.message();
+}
+
+def claims_error(source: &claims, rules: &validation): string { return decode_error(&token_of(source), rules); }
+
+// A token around claims given as JSON.
+def json_error(text: &str, rules: &validation): string {
+    match claims_from_json(text) with
+    | ok(found) -> { return claims_error(&found, rules); }
+    | err(error) -> { return error.message(); };
+}
+
+@@test
+def claims_are_kept(): unit {
+    let source: mutable claims = usual_claims();
+    source.set_text(&"name", &"سلمى \"x\"");
+    source.set_int(&"level", 1);
+    source.set_int(&"level", -3);
+    source.set_bool(&"admin", true);
+    source.set_id(&"a-1");
+    source.set_issued_at(moment);
+    match decode_jwt(&token_of(&source), &[the_key()], &usual_validation()) with
+    | err(_) -> { assert(false); }
+    | ok(token) -> {
+        assert(*token.header().token_type() == "JWT");
+        assert(token.claims().issuer() == some("https://issuer.example"));
+        assert(token.claims().subject() == some("42"));
+        assert(token.claims().audience() == some(["app", "other"]));
+        assert(token.claims().expires_at() == some(moment + 100));
+        assert(token.claims().not_before() == some(moment) && token.claims().issued_at() == some(moment));
+        assert(token.claims().id() == some("a-1") && token.claims().text(&"name") == some("سلمى \"x\""));
+        assert(token.claims().time(&"level") == some(-3));
+        let absent: option string = none;
+        assert(token.claims().text(&"level") == absent);
+    };
+}
+
+@@test
+def times_are_checked(): unit {
+    let rules: mutable validation = usual_validation();
+    let source: claims = usual_claims();
+    rules.set_time(moment + 159);
+    assert(claims_error(&source, &rules) == "");
+    rules.set_time(moment + 160);
+    assert(claims_error(&source, &rules) == "the token has expired");
+    rules.set_time(moment - 60);
+    assert(claims_error(&source, &rules) == "");
+    rules.set_time(moment - 61);
+    assert(claims_error(&source, &rules) == "the token is not valid yet");
+    rules.set_leeway(0);
+    rules.set_time(moment + 100);
+    assert(claims_error(&source, &rules) == "the token has expired");
+    let endless: string = "{\"aud\":\"app\"}";
+    assert(json_error(&endless, &rules) == "missing claim: exp");
+    rules.require_expiry(false);
+    assert(json_error(&endless, &rules) == "");
+    // Fractions are allowed, texts and numbers without a value are not.
+    rules.set_time(moment);
+    assert(json_error(&"{\"aud\":\"app\",\"exp\":1700000009.5}", &rules) == "");
+    assert(json_error(&"{\"aud\":\"app\",\"exp\":\"1700000009\"}", &rules) == "invalid claim: exp");
+    assert(json_error(&"{\"aud\":\"app\",\"exp\":1e400}", &rules) == "invalid claim: exp");
+}
+
+@@test
+def parties_are_checked(): unit {
+    let source: claims = usual_claims();
+    let rules: mutable validation = usual_validation();
+    rules.allow_issuer(&"https://issuer.example");
+    rules.require_subject(&"42");
+    assert(claims_error(&source, &rules) == "");
+    // A token for someone else, and a caller that names nobody.
+    let nobody: mutable validation = new_validation(signature_algorithm.hs256());
+    nobody.set_time(moment);
+    assert(claims_error(&source, &nobody) == "the token is for another audience");
+    nobody.allow_audience(&"third");
+    assert(claims_error(&source, &nobody) == "the token is for another audience");
+    assert(json_error(&"{\"exp\":1700000100}", &nobody) == "missing claim: aud");
+    assert(json_error(&"{\"exp\":1700000100,\"aud\":[1]}", &nobody) == "invalid claim: aud");
+    assert(json_error(&"{\"exp\":1700000100,\"aud\":\"app\"}", &rules) == "missing claim: iss");
+    assert(json_error(&"{\"exp\":1700000100,\"aud\":\"app\",\"iss\":\"x\"}", &rules) == "the token comes from another issuer");
+    assert(json_error(&"{\"exp\":1700000100,\"aud\":\"app\",\"iss\":\"https://issuer.example\",\"sub\":\"1\"}", &rules) == "the token is about another subject");
+}
+
+@@test
+def types_are_checked(): unit {
+    let rules: mutable validation = usual_validation();
+    rules.require_token_type(&"at+jwt");
+    assert(claims_error(&usual_claims(), &rules) == "the token is of another type");
+    assert(decode_error(&token_of(&usual_claims(), &"application/AT+JWT"), &rules) == "");
+}
+
+@@test
+def keys_are_chosen_by_id(): unit {
+    let first: mutable jwt_key = new_secret_key(&bytes_from_text("ffffffffffffffffffffffffffffffff"));
+    first.set_id(&"old");
+    let second: mutable jwt_key = the_key();
+    second.set_id(&"new");
+    match encode_jwt(&usual_claims(), signature_algorithm.hs256(), &second) with
+    | err(_) -> { assert(false); }
+    | ok(token) -> {
+        match read_unverified_header(&token) with
+        | ok(header) -> { assert(*header.key_id() == "new"); }
+        | err(_) -> { assert(false); };
+        let only_old: string = match decode_jwt(&token, &[new_named_key(&"old")], &usual_validation()) with | ok(_) -> "" | err(error) -> error.message();
+        assert(only_old == "no key fits the token");
+        match decode_jwt(&token, &[first, second], &usual_validation()) with | ok(_) -> { } | err(_) -> { assert(false); };
+    };
+}
+
+def new_named_key(id: &str): jwt_key {
+    let made: mutable jwt_key = the_key();
+    made.set_id(id);
+    return made;
+}
+
+@@test
+def only_objects_are_claims(): unit {
+    for text in ["[]", "1", "{", ""] { assert(json_error(&text, &usual_validation()) == "the claims are not a JSON object"); }
+}

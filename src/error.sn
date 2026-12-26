@@ -1,0 +1,83 @@
+// What can be wrong with a token or a key.
+استورد المكتبة.شرائح.وصل;
+
+عام تعداد خطأ_جي_دبليو_تي {
+    // Not three parts of base64url without padding.
+    رمز_مشوه،
+    // Longer than a million bytes, or a header longer than 8192.
+    طويل_جدا،
+    // Not a JSON object, a parameter of the wrong type, or an extension the token calls critical.
+    ترويسة_غير_صالحة،
+    // Also `none`.
+    خوارزمية_غير_مدعومة بنوع نص،
+    // An algorithm that the caller does not accept.
+    خوارزمية_غير_مسموحة،
+    // No key has the kind, and the id, that the header asks for.
+    لا_مفتاح_مناسب،
+    توقيع_غير_صالح،
+    مفتاح_غير_صالح،
+    // A secret shorter than the hash, or an RSA key below 2048 bits.
+    مفتاح_ضعيف،
+    مفتاح_غير_مدعوم،
+    فشل_التوقيع،
+    مطالبات_غير_صالحة،
+    مطالبة_مفقودة بنوع نص،
+    مطالبة_غير_صالحة بنوع نص،
+    منتهي_الصلاحية،
+    لم_يبدأ_بعد،
+    مصدر_مختلف،
+    موضوع_مختلف،
+    جمهور_مختلف،
+    نوع_مختلف،
+    لا_ساعة
+}
+
+نفذ خطأ_جي_دبليو_تي {
+    عام عرف الرسالة مرادف message(هذا: &الذات): نص {
+        أرجع طابق *هذا مع
+        | خطأ_جي_دبليو_تي.رمز_مشوه -> "the token is malformed"
+        | خطأ_جي_دبليو_تي.طويل_جدا -> "the token is too long"
+        | خطأ_جي_دبليو_تي.ترويسة_غير_صالحة -> "the header of the token is invalid"
+        | خطأ_جي_دبليو_تي.خوارزمية_غير_مدعومة(الاسم) -> صل_نصين(&"unsupported algorithm: "، &الاسم)
+        | خطأ_جي_دبليو_تي.خوارزمية_غير_مسموحة -> "the algorithm of the token is not accepted"
+        | خطأ_جي_دبليو_تي.لا_مفتاح_مناسب -> "no key fits the token"
+        | خطأ_جي_دبليو_تي.توقيع_غير_صالح -> "the signature is invalid"
+        | خطأ_جي_دبليو_تي.مفتاح_غير_صالح -> "the key is invalid"
+        | خطأ_جي_دبليو_تي.مفتاح_ضعيف -> "the key is too short"
+        | خطأ_جي_دبليو_تي.مفتاح_غير_مدعوم -> "the kind of key is not supported"
+        | خطأ_جي_دبليو_تي.فشل_التوقيع -> "the key could not sign"
+        | خطأ_جي_دبليو_تي.مطالبات_غير_صالحة -> "the claims are not a JSON object"
+        | خطأ_جي_دبليو_تي.مطالبة_مفقودة(الاسم) -> صل_نصين(&"missing claim: "، &الاسم)
+        | خطأ_جي_دبليو_تي.مطالبة_غير_صالحة(الاسم) -> صل_نصين(&"invalid claim: "، &الاسم)
+        | خطأ_جي_دبليو_تي.منتهي_الصلاحية -> "the token has expired"
+        | خطأ_جي_دبليو_تي.لم_يبدأ_بعد -> "the token is not valid yet"
+        | خطأ_جي_دبليو_تي.مصدر_مختلف -> "the token comes from another issuer"
+        | خطأ_جي_دبليو_تي.موضوع_مختلف -> "the token is about another subject"
+        | خطأ_جي_دبليو_تي.جمهور_مختلف -> "the token is for another audience"
+        | خطأ_جي_دبليو_تي.نوع_مختلف -> "the token is of another type"
+        | خطأ_جي_دبليو_تي.لا_ساعة -> "the time is not available";
+    }
+}
+
+عام مرادف jwt_error = خطأ_جي_دبليو_تي;
+عام مرادف jwt_error.malformed_token = خطأ_جي_دبليو_تي.رمز_مشوه;
+عام مرادف jwt_error.too_long = خطأ_جي_دبليو_تي.طويل_جدا;
+عام مرادف jwt_error.invalid_header = خطأ_جي_دبليو_تي.ترويسة_غير_صالحة;
+عام مرادف jwt_error.unsupported_algorithm = خطأ_جي_دبليو_تي.خوارزمية_غير_مدعومة;
+عام مرادف jwt_error.algorithm_not_allowed = خطأ_جي_دبليو_تي.خوارزمية_غير_مسموحة;
+عام مرادف jwt_error.no_matching_key = خطأ_جي_دبليو_تي.لا_مفتاح_مناسب;
+عام مرادف jwt_error.invalid_signature = خطأ_جي_دبليو_تي.توقيع_غير_صالح;
+عام مرادف jwt_error.invalid_key = خطأ_جي_دبليو_تي.مفتاح_غير_صالح;
+عام مرادف jwt_error.weak_key = خطأ_جي_دبليو_تي.مفتاح_ضعيف;
+عام مرادف jwt_error.unsupported_key = خطأ_جي_دبليو_تي.مفتاح_غير_مدعوم;
+عام مرادف jwt_error.signing_failed = خطأ_جي_دبليو_تي.فشل_التوقيع;
+عام مرادف jwt_error.invalid_claims = خطأ_جي_دبليو_تي.مطالبات_غير_صالحة;
+عام مرادف jwt_error.missing_claim = خطأ_جي_دبليو_تي.مطالبة_مفقودة;
+عام مرادف jwt_error.invalid_claim = خطأ_جي_دبليو_تي.مطالبة_غير_صالحة;
+عام مرادف jwt_error.expired = خطأ_جي_دبليو_تي.منتهي_الصلاحية;
+عام مرادف jwt_error.not_yet_valid = خطأ_جي_دبليو_تي.لم_يبدأ_بعد;
+عام مرادف jwt_error.wrong_issuer = خطأ_جي_دبليو_تي.مصدر_مختلف;
+عام مرادف jwt_error.wrong_subject = خطأ_جي_دبليو_تي.موضوع_مختلف;
+عام مرادف jwt_error.wrong_audience = خطأ_جي_دبليو_تي.جمهور_مختلف;
+عام مرادف jwt_error.wrong_type = خطأ_جي_دبليو_تي.نوع_مختلف;
+عام مرادف jwt_error.no_clock = خطأ_جي_دبليو_تي.لا_ساعة;

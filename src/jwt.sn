@@ -1,0 +1,19 @@
+// The root file of the jwt package: the Arabic spellings of its modules, and what users import.
+module algorithm { ar: خوارزمية };
+module claims { ar: مطالبات };
+module error { ar: أخطاء };
+module jwk { ar: مفتاح_جي_دبليو_كي };
+module jws { ar: توقيع_جي_دبليو_إس };
+module key { ar: مفتاح };
+module signature { ar: توقيع };
+module token { ar: رمز };
+module validation { ar: تحقق };
+
+عام استورد رمز_جسون_للويب.خوارزمية;
+عام استورد رمز_جسون_للويب.مطالبات;
+عام استورد رمز_جسون_للويب.مفتاح_جي_دبليو_كي;
+عام استورد رمز_جسون_للويب.توقيع_جي_دبليو_إس;
+عام استورد رمز_جسون_للويب.أخطاء;
+عام استورد رمز_جسون_للويب.مفتاح;
+عام استورد رمز_جسون_للويب.رمز;
+عام استورد رمز_جسون_للويب.تحقق;

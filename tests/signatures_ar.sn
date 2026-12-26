@@ -1,0 +1,180 @@
+// توقيعات ومفاتيح مقابل قيم معروفة. المفاتيح مفاتيح المعايير 7515 و7520 و8037 ولا تحمي شيئا.
+استورد رمز_جسون_للويب;
+استورد المكتبة.إطلاق_الانهيار;
+استورد المكتبة.نصوص.من_بايتات;
+استورد المكتبة.شرائح_نصية;
+استورد المكتبة.شرائح.وصل;
+استورد المكتبة.شرائح_نصية.تحويل;
+
+ليكن مفتاح_آر_إس_إيه_الخاص: نص = "{\"kty\":\"RSA\",\"n\":\"n4EPtAOCc9AlkeQHPzHStgAbgs7bTZLwUBZdR8_KuKPEHLd4rHVTeT-O-XV2jRojdNhxJWTDvNd7nqQ0VEiZQHz_AJmSCpMaJMRBSFKrKb2wqVwGU_NsYOYL-QtiWN2lbzcEe6XC0dApr5ydQLrHqkHHig3RBordaZ6Aj-oBHqFEHYpPe7Tpe-OfVfHd1E6cS6M1FZcD1NNLYD5lFHpPI9bTwJlsde3uhGqC0ZCuEHg8lhzwOHrtIQbS0FVbb9k3-tVTU4fg_3L_vniUFAKwuCLqKnS2BYwdq_mzSnbLY7h_qixoR7jig3__kRhuaxwUkRz5iaiQkqgc5gHdrNP5zw\",\"e\":\"AQAB\",\"d\":\"bWUC9B-EFRIo8kpGfh0ZuyGPvMNKvYWNtB_ikiH9k20eT-O1q_I78eiZkpXxXQ0UTEs2LsNRS-8uJbvQ-A1irkwMSMkK1J3XTGgdrhCku9gRldY7sNA_AKZGh-Q661_42rINLRCe8W-nZ34ui_qOfkLnK9QWDDqpaIsA-bMwWWSDFu2MUBYwkHTMEzLYGqOe04noqeq1hExBTHBOBdkMXiuFhUq1BU6l-DqEiWxqg82sXt2h-LMnT3046AOYJoRioz75tSUQfGCshWTBnP5uDjd18kKhyv07lhfSJdrPdM5Plyl21hsFf4L_mHCuoFau7gdsPfHPxxjVOcOpBrQzwQ\",\"p\":\"3Slxg_DwTXJcb6095RoXygQCAZ5RnAvZlno1yhHtnUex_fp7AZ_9nRaO7HX_-SFfGQeutao2TDjDAWU4Vupk8rw9JR0AzZ0N2fvuIAmr_WCsmGpeNqQnev1T7IyEsnh8UMt-n5CafhkikzhEsrmndH6LxOrvRJlsPp6Zv8bUq0k\",\"q\":\"uKE2dh-cTf6ERF4k4e_jy78GfPYUIaUyoSSJuBzp3Cubk3OCqs6grT8bR_cu0Dm1MZwWmtdqDyI95HrUeq3MP15vMMON8lHTeZu2lmKvwqW7anV5UzhM1iZ7z4yMkuUwFWoBvyY898EXvRD-hdqRxHlSqAZ192zB3pVFJ0s7pFc\",\"dp\":\"B8PVvXkvJrj2L-GYQ7v3y9r6Kw5g9SahXBwsWUzp19TVlgI-YV85q1NIb1rxQtD-IsXXR3-TanevuRPRt5OBOdiMGQp8pbt26gljYfKU_E9xn-RULHz0-ed9E9gXLKD4VGngpz-PfQ_q29pk5xWHoJp009Qf1HvChixRX59ehik\",\"dq\":\"CLDmDGduhylc9o7r84rEUVn7pzQ6PF83Y-iBZx5NT-TpnOZKF1pErAMVeKzFEl41DlHHqqBLSM0W1sOFbwTxYWZDm6sI6og5iTbwQGIC3gnJKbi_7k_vJgGHwHxgPaX2PnvP-zyEkDERuf-ry4c_Z11Cq9AqC2yeL6kdKT1cYF8\",\"qi\":\"3PiqvXQN0zwMeE-sBvZgi289XP9XCQF3VWqPzMKnIgQp7_Tugo6-NZBKCQsMf3HaEGBjTVJs_jcK8-TRXvaKe-7ZMaQj8VfBdYkssbu0NKDDhjJ-GtiseaDVWt7dcH0cfwxgFUHpQh7FoCrjFJ6h6ZEpMF6xmujs4qMpPz8aaI4\"}";
+ليكن مفتاح_آر_إس_إيه_العام: نص = "{\"kty\":\"RSA\",\"n\":\"n4EPtAOCc9AlkeQHPzHStgAbgs7bTZLwUBZdR8_KuKPEHLd4rHVTeT-O-XV2jRojdNhxJWTDvNd7nqQ0VEiZQHz_AJmSCpMaJMRBSFKrKb2wqVwGU_NsYOYL-QtiWN2lbzcEe6XC0dApr5ydQLrHqkHHig3RBordaZ6Aj-oBHqFEHYpPe7Tpe-OfVfHd1E6cS6M1FZcD1NNLYD5lFHpPI9bTwJlsde3uhGqC0ZCuEHg8lhzwOHrtIQbS0FVbb9k3-tVTU4fg_3L_vniUFAKwuCLqKnS2BYwdq_mzSnbLY7h_qixoR7jig3__kRhuaxwUkRz5iaiQkqgc5gHdrNP5zw\",\"e\":\"AQAB\"}";
+ليكن ملف_آر_إس_إيه_العام: نص = "-----BEGIN PUBLIC KEY-----\nMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAn4EPtAOCc9AlkeQHPzHS\ntgAbgs7bTZLwUBZdR8/KuKPEHLd4rHVTeT+O+XV2jRojdNhxJWTDvNd7nqQ0VEiZ\nQHz/AJmSCpMaJMRBSFKrKb2wqVwGU/NsYOYL+QtiWN2lbzcEe6XC0dApr5ydQLrH\nqkHHig3RBordaZ6Aj+oBHqFEHYpPe7Tpe+OfVfHd1E6cS6M1FZcD1NNLYD5lFHpP\nI9bTwJlsde3uhGqC0ZCuEHg8lhzwOHrtIQbS0FVbb9k3+tVTU4fg/3L/vniUFAKw\nuCLqKnS2BYwdq/mzSnbLY7h/qixoR7jig3//kRhuaxwUkRz5iaiQkqgc5gHdrNP5\nzwIDAQAB\n-----END PUBLIC KEY-----\n";
+ليكن مفتاح_المنحنى_الخاص: نص = "{\"kty\":\"EC\",\"crv\":\"P-256\",\"x\":\"f83OJ3D2xF1Bg8vub9tLe1gHMzV76e8Tus9uPHvRVEU\",\"y\":\"x_FEzRu9m36HLN_tue659LNpXW6pCyStikYjKIWI5a0\",\"d\":\"jpsQnnGQmL-YBIffH1136cspYG6-0iY7X1fCE9-E9LI\"}";
+ليكن ملف_المنحنى_الخاص: نص = "-----BEGIN PRIVATE KEY-----\nMEECAQAwEwYHKoZIzj0CAQYIKoZIzj0DAQcEJzAlAgEBBCCOmxCecZCYv5gEh98f\nXXfpyylgbr7SJjtfV8IT34T0sg==\n-----END PRIVATE KEY-----\n";
+ليكن مفتاح_إد25519_الخاص: نص = "{\"kty\":\"OKP\",\"crv\":\"Ed25519\",\"x\":\"11qYAYKxCrfVS_7TyWQHOg7hcvPapiMlrwIaaPcHURo\",\"d\":\"nWGxne_9WmC6hEr0kuwsxERJxWl7MmkZcDusAxyuf2A\"}";
+ليكن ملف_إد25519_الخاص: نص = "-----BEGIN PRIVATE KEY-----\nMC4CAQAwBQYDK2VwBCIEIJ1hsZ3v/VpguoRK9JLsLMREScVpezJpGXA7rAMcrn9g\n-----END PRIVATE KEY-----\n";
+ليكن ملف_إد25519_العام: نص = "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEA11qYAYKxCrfVS/7TyWQHOg7hcvPapiMlrwIaaPcHURo=\n-----END PUBLIC KEY-----\n";
+ليكن مفتاح_السر: نص = "{\"kty\":\"oct\",\"kid\":\"018c0ae5-4d9b-471b-bfd6-eef314bc7037\",\"use\":\"sig\",\"alg\":\"HS256\",\"k\":\"hJtXIZ2uSN5kbQfbtTNWbpdmhkV8FJG-Onbc6mxCcYg\"}";
+
+// حسبت ببرنامج مستقل من مفتاح المعيار 7520.
+ليكن رمز_آر_إس256: نص = "eyJhbGciOiJSUzI1NiJ9.eyJzdWIiOiJ4In0.gEIg14gGYdFE1mdaDIe2MqLpOvgBASjb96grr0t6TKNfhHfr4GU8seb9fBjlCLDYiOP9JIXuKkd2hmSYqR0gsoOG_TQ18OghKQcWCPDQI2FrYz_ftlIIDZC1i6utFv11TD8KHIUw4wz7uAyYNP0BzCNEDhwLq756qt7eKqSUFYkojJqz4Yz7XB5xg_nPqOcRuoI3jZxlRIrHxIRYLiiuad4dlF1kfE2h2-uwQvdJc_zx9ot1b80LWppP_fqlxiMNA-1MgLeGIb12_Ak9jVFOymPGMNQaaQeKOLEILKLgy_LNJ7MM8M38UdW9TDJuGSyhearxxa1VOyo6lMEmul4VJw";
+ليكن رمز_بي_إس384: نص = "eyJhbGciOiJQUzM4NCJ9.eyJzdWIiOiJ4In0.EFWFnM3viej7N2oB2sT0wzpcrYPM3_aAJoK0-6FvWBbZb-hxrT-QTxvwQOt4Ij0-s5TF2iIEBrXj0QuysmN_MbEvoqLTjQkHqnbMQBt3QfEGeXxliHTCqK26qwMgsidsw3udj3JqrmOWP58XZ0WJ0aLGubBbqCda0JXd_UxbBcFHkZUWgz8vYHrX3_bB8wUXR5oB-165a6hsymvPEIezI8GLG2xN4m7nvzENS5iffwN5l3o6UdKBhIbdt4IpPT4OqJdZ_otLpP8aJMHaKsBPLDZfZa7yGUJGzDd5kE5kfBwJZbSrnj24Jk4cIHM-p6sCBCihQOyHcbx-PzffsVQ6zw";
+// موقع بهماك وسره المعامل العام.
+ليكن رمز_ملتبس: نص = "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ4In0.RsuSPLaLZJz8C0bMc_x_z0W6D8DgBeFQMFd6_tY_7Nc";
+// الملحق أ.3 من المعيار 7515 والملحق أ.4 من المعيار 8037.
+ليكن رمز_إي_إس256: نص = "eyJhbGciOiJFUzI1NiJ9.eyJpc3MiOiJqb2UiLA0KICJleHAiOjEzMDA4MTkzODAsDQogImh0dHA6Ly9leGFtcGxlLmNvbS9pc19yb290Ijp0cnVlfQ.DtEhU3ljbEg8L38VWAfUAqOyKAM6-Xx-F4GawxaepmXFCgfTjDxw5djxLa8ISlSApmWQxfKTUJqPP3-Kg6NU1Q";
+ليكن رمز_إد_دي_إس_إيه: نص = "eyJhbGciOiJFZERTQSJ9.RXhhbXBsZSBvZiBFZDI1NTE5IHNpZ25pbmc.hgyY0il_MGCjP0JzlnLWG1PPOt7-09PGcvMg3AIbQR6dWbhijcNR4ki4iylGjg5BhVsPt9g7sVvpAr_MuM0KAg";
+
+عرف بايتات_العضو(النص: &نصي): متجه ط8 { أرجع بايتات_من_نص(انسخ_نص(النص)); }
+
+عرف مفتاح_من(النص: &نصي): مفتاح_جي_دبليو_تي {
+    طابق اقرأ_جي_دبليو_كي(النص) مع
+    | نجح(المفتاح) -> { أرجع المفتاح; }
+    | فشل(_) -> { تأكد(خطأ); أرجع أنشئ_مفتاحا_سريا(&[]); };
+}
+
+عرف مفتاح_الملف(النص: &نصي): مفتاح_جي_دبليو_تي {
+    طابق مفتاح_من_بي_إي_إم(&بايتات_العضو(النص)) مع
+    | نجح(المفتاح) -> { أرجع المفتاح; }
+    | فشل(_) -> { تأكد(خطأ); أرجع أنشئ_مفتاحا_سريا(&[]); };
+}
+
+عرف العام_من(المفتاح: &مفتاح_جي_دبليو_تي): مفتاح_جي_دبليو_تي {
+    طابق المفتاح.المفتاح_العام() مع
+    | موجود(الموجود) -> { أرجع الموجود; }
+    | لا_شيء -> { تأكد(خطأ); أرجع أنشئ_مفتاحا_سريا(&[]); };
+}
+
+عرف الموقع(الحمولة: &نصي، الخوارزمية: خوارزمية_توقيع، المفتاح: &مفتاح_جي_دبليو_تي): نص {
+    طابق وقع_جي_دبليو_إس(&بايتات_العضو(الحمولة)، &أنشئ_ترويسة_جي_دبليو_إس(الخوارزمية)، المفتاح) مع
+    | نجح(الرمز_المميز) -> { أرجع الرمز_المميز; }
+    | فشل(_) -> { تأكد(خطأ); أرجع ""; };
+}
+
+عرف موثق(الرمز_المميز: &نصي، الخوارزمية: خوارزمية_توقيع، المفتاح: مفتاح_جي_دبليو_تي): منطقي {
+    أرجع خطأ_التوثيق(الرمز_المميز، الخوارزمية، المفتاح) == "";
+}
+
+عرف خطأ_التوثيق(الرمز_المميز: &نصي، الخوارزمية: خوارزمية_توقيع، المفتاح: مفتاح_جي_دبليو_تي): نص {
+    أرجع طابق تحقق_من_جي_دبليو_إس(الرمز_المميز، &[المفتاح]، &[الخوارزمية]) مع | نجح(_) -> "" | فشل(الخطأ) -> الخطأ.الرسالة();
+}
+
+@@اختبار
+عرف توقيعات_آر_إس_إيه_تطابق(): فراغ {
+    ليكن المفتاح_الخاص: مفتاح_جي_دبليو_تي = مفتاح_من(&مفتاح_آر_إس_إيه_الخاص);
+    تأكد(الموقع(&"{\"sub\":\"x\"}"، خوارزمية_توقيع.آر_إس256()، &المفتاح_الخاص) == رمز_آر_إس256);
+    تأكد(موثق(&رمز_آر_إس256، خوارزمية_توقيع.آر_إس256()، مفتاح_من(&مفتاح_آر_إس_إيه_العام)));
+    تأكد(موثق(&رمز_بي_إس384، خوارزمية_توقيع.بي_إس384()، مفتاح_الملف(&ملف_آر_إس_إيه_العام)));
+    ليكن المملح: نص = الموقع(&"x"، خوارزمية_توقيع.بي_إس256()، &المفتاح_الخاص);
+    تأكد(موثق(&المملح، خوارزمية_توقيع.بي_إس256()، المفتاح_الخاص));
+}
+
+@@اختبار
+عرف توقيعات_المنحنيات_تطابق(): فراغ {
+    ليكن المفتاح_الخاص: مفتاح_جي_دبليو_تي = مفتاح_من(&مفتاح_المنحنى_الخاص);
+    تأكد(موثق(&رمز_إي_إس256، خوارزمية_توقيع.إي_إس256()، العام_من(&المفتاح_الخاص)));
+    ليكن الرمز_المميز: نص = الموقع(&"x"، خوارزمية_توقيع.إي_إس256()، &مفتاح_الملف(&ملف_المنحنى_الخاص));
+    تأكد(موثق(&الرمز_المميز، خوارزمية_توقيع.إي_إس256()، المفتاح_الخاص));
+    تأكد(الموقع(&"Example of Ed25519 signing"، خوارزمية_توقيع.إد_دي_إس_إيه()، &مفتاح_من(&مفتاح_إد25519_الخاص)) == رمز_إد_دي_إس_إيه);
+    تأكد(الموقع(&"Example of Ed25519 signing"، خوارزمية_توقيع.إد_دي_إس_إيه()، &مفتاح_الملف(&ملف_إد25519_الخاص)) == رمز_إد_دي_إس_إيه);
+    تأكد(موثق(&رمز_إد_دي_إس_إيه، خوارزمية_توقيع.إد_دي_إس_إيه()، مفتاح_الملف(&ملف_إد25519_العام)));
+}
+
+// الفقرة 4.4 من المعيار 7520، بحمولتها.
+@@اختبار
+عرف توقيعات_السر_تطابق(): فراغ {
+    ليكن المفتاح: مفتاح_جي_دبليو_تي = مفتاح_من(&مفتاح_السر);
+    ليكن الترويسة: متغير ترويسة_جي_دبليو_إس = أنشئ_ترويسة_جي_دبليو_إس(خوارزمية_توقيع.إتش_إس256());
+    الترويسة.اضبط_معرف_المفتاح(المفتاح.المعرف());
+    ليكن الحمولة: نص = "It’s a dangerous business, Frodo, going out your door. You step onto the road, and if you don't keep your feet, there’s no knowing where you might be swept off to.";
+    طابق وقع_جي_دبليو_إس(&بايتات_العضو(&الحمولة)، &الترويسة، &المفتاح) مع
+    | نجح(الرمز_المميز) -> {
+        تأكد(ينتهي_بـ(&الرمز_المميز، &".s0h6KThzkfBBBkLspW1h84VsJZFTsPPqMDA7g1Md7p0"));
+        تأكد(موثق(&الرمز_المميز، خوارزمية_توقيع.إتش_إس256()، المفتاح));
+    }
+    | فشل(_) -> { تأكد(خطأ); };
+}
+
+// المفتاح العام ليس سرا: الرمز الموقع به كأنه سر مرفوض مهما قبل المستدعي.
+@@اختبار
+عرف المفتاح_العام_ليس_سرا(): فراغ {
+    تأكد(خطأ_التوثيق(&رمز_ملتبس، خوارزمية_توقيع.آر_إس256()، مفتاح_من(&مفتاح_آر_إس_إيه_العام)) == "the algorithm of the token is not accepted");
+    تأكد(خطأ_التوثيق(&رمز_ملتبس، خوارزمية_توقيع.إتش_إس256()، مفتاح_من(&مفتاح_آر_إس_إيه_العام)) == "no key fits the token");
+    تأكد(خطأ_التوثيق(&رمز_إي_إس256، خوارزمية_توقيع.إي_إس256()، مفتاح_من(&مفتاح_إد25519_الخاص)) == "no key fits the token");
+}
+
+@@اختبار
+عرف الرموز_التالفة_مرفوضة(): فراغ {
+    ليكن أنه: نص = ".e30.AAAA";
+    ليكن المرفوضة: متجه(نص، نص) = [
+        ("eyJhbGciOiJub25lIn0.e30."، "unsupported algorithm: none")،
+        (صل_نصين(&"eyJhbGciOiJoczI1NiJ9"، &أنه)، "unsupported algorithm: hs256")،
+        (صل_نصين(&"eyJjcml0IjpbIngiXSwiYWxnIjoiSFMyNTYifQ"، &أنه)، "the header of the token is invalid")،
+        (صل_نصين(&"eyJhbGciOiJIUzI1NiIsImI2NCI6ZmFsc2V9"، &أنه)، "the header of the token is invalid")،
+        (صل_نصين(&"WyJ4Il0"، &أنه)، "the header of the token is invalid")،
+        (صل_نصين(&"eyJhbGciOjF9"، &أنه)، "the header of the token is invalid")،
+        ("e30.e30"، "the token is malformed")،
+        ("a.b.c.d"، "the token is malformed")،
+        ("eyJhbGciOiJIUzI1NiJ9.e30.AAA="، "the token is malformed")،
+        ("eyJhbGciOiJIUzI1NiJ9.e30."، "the signature is invalid")،
+        ("eyJhbGciOiJIUzI1NiJ9.e30.AAAA"، "the signature is invalid")،
+        (كرر_النص(&"a"، 1000001)، "the token is too long")،
+        (صل_نصين(&كرر_النص(&"a"، 8193)، &أنه)، "the token is too long")
+    ];
+    لكل (الرمز_المميز، الرسالة) في المرفوضة {
+        تأكد(خطأ_التوثيق(&الرمز_المميز، خوارزمية_توقيع.إتش_إس256()، مفتاح_من(&مفتاح_السر)) == الرسالة);
+    }
+    // توقيع مغير من كل صنف.
+    تأكد(!موثق(&استبدل_في_النص(&رمز_آر_إس256، &".gEIg"، &".gEIh")، خوارزمية_توقيع.آر_إس256()، مفتاح_من(&مفتاح_آر_إس_إيه_العام)));
+    تأكد(!موثق(&استبدل_في_النص(&رمز_إي_إس256، &".DtEh"، &".DtEi")، خوارزمية_توقيع.إي_إس256()، مفتاح_من(&مفتاح_المنحنى_الخاص)));
+    تأكد(!موثق(&استبدل_في_النص(&رمز_إد_دي_إس_إيه، &".hgyY"، &".hgyZ")، خوارزمية_توقيع.إد_دي_إس_إيه()، مفتاح_الملف(&ملف_إد25519_العام)));
+    // توقيع عدداه صفران.
+    ليكن الأصفار: نص = صل_نصين(&"eyJhbGciOiJFUzI1NiJ9.e30."، &كرر_النص(&"A"، 86));
+    تأكد(!موثق(&الأصفار، خوارزمية_توقيع.إي_إس256()، مفتاح_من(&مفتاح_المنحنى_الخاص)));
+}
+
+@@اختبار
+عرف المفاتيح_الضعيفة_مرفوضة(): فراغ {
+    ليكن القصير: مفتاح_جي_دبليو_تي = أنشئ_مفتاحا_سريا(&بايتات_العضو(&"secret"));
+    طابق وقع_جي_دبليو_إس(&[]، &أنشئ_ترويسة_جي_دبليو_إس(خوارزمية_توقيع.إتش_إس256())، &القصير) مع
+    | نجح(_) -> { تأكد(خطأ); }
+    | فشل(الخطأ) -> { تأكد(الخطأ.الرسالة() == "the key is too short"); };
+    تأكد(خطأ_التوثيق(&رمز_ملتبس، خوارزمية_توقيع.إتش_إس256()، القصير) == "the key is too short");
+    // معامل من 1024 بت.
+    ليكن المعامل: نص = صل_نصين(&"gA"، &كرر_النص(&"A"، 169));
+    ليكن الصغير_المعامل: نص = صل_ثلاثة_نصوص(&"{\"kty\":\"RSA\",\"e\":\"AQAB\",\"n\":\""، &المعامل، &"\"}");
+    تأكد(خطأ_التوثيق(&رمز_آر_إس256، خوارزمية_توقيع.آر_إس256()، مفتاح_من(&الصغير_المعامل)) == "the key is too short");
+}
+
+@@اختبار
+عرف المفتاح_العام_لا_يوقع(): فراغ {
+    طابق وقع_جي_دبليو_إس(&[]، &أنشئ_ترويسة_جي_دبليو_إس(خوارزمية_توقيع.آر_إس256())، &مفتاح_من(&مفتاح_آر_إس_إيه_العام)) مع
+    | نجح(_) -> { تأكد(خطأ); }
+    | فشل(الخطأ) -> { تأكد(الخطأ.الرسالة() == "no key fits the token"); };
+}
+
+@@اختبار
+عرف المفاتيح_العامة_تكتب_بلا_سرها(): فراغ {
+    ليكن المفتاح: متغير مفتاح_جي_دبليو_تي = مفتاح_من(&مفتاح_المنحنى_الخاص);
+    المفتاح.اضبط_المعرف(&"1");
+    طابق اكتب_جي_دبليو_كي_عاما(&المفتاح) مع
+    | نجح(النص) -> {
+        تأكد(النص == "{\"kty\":\"EC\",\"crv\":\"P-256\",\"x\":\"f83OJ3D2xF1Bg8vub9tLe1gHMzV76e8Tus9uPHvRVEU\",\"y\":\"x_FEzRu9m36HLN_tue659LNpXW6pCyStikYjKIWI5a0\",\"kid\":\"1\",\"use\":\"sig\"}");
+    }
+    | فشل(_) -> { تأكد(خطأ); };
+    طابق اكتب_جي_دبليو_كي_عاما(&مفتاح_من(&مفتاح_السر)) مع | نجح(_) -> { تأكد(خطأ); } | فشل(_) -> { };
+}
+
+@@اختبار
+عرف المجموعات_تتخطى_غيرها(): فراغ {
+    ليكن اضبط: نص = صل_النصوص(&[
+        "{\"keys\":[{\"kty\":\"new\"},"، انسخ_نص(&مفتاح_السر)، ",{\"kty\":\"oct\",\"use\":\"enc\",\"k\":\"AAAA\"},"، انسخ_نص(&مفتاح_المنحنى_الخاص)، "]}"
+    ]، &"");
+    طابق اقرأ_مجموعة_جي_دبليو_كي(&اضبط) مع
+    | نجح(المفاتيح) -> { تأكد(الطول(المفاتيح) == 2 && *المفاتيح[0].المعرف() == "018c0ae5-4d9b-471b-bfd6-eef314bc7037"); }
+    | فشل(_) -> { تأكد(خطأ); };
+    // إحداثيات لا تخص العدد الخاص، وأخرى قصيرة.
+    لكل التالف في [استبدل_في_النص(&مفتاح_المنحنى_الخاص، &"f83O"، &"f83P")، استبدل_في_النص(&مفتاح_المنحنى_الخاص، &"f83OJ3D2"، &"f83O")] {
+        طابق اقرأ_جي_دبليو_كي(&التالف) مع | نجح(_) -> { تأكد(خطأ); } | فشل(الخطأ) -> { تأكد(الخطأ.الرسالة() == "the key is invalid"); };
+    }
+}
